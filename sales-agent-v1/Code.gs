@@ -32,8 +32,8 @@ const DEFAULT_CONFIG = [
   ['FOLLOWUP2_BUSINESS_DAYS','10','Final follow-up after this many business days, only if no reply.'],
   ['MAX_FOLLOWUPS','2','Maximum follow-ups per prospect.'],
   ['SENDER_NAME','Zax | DomainZax','Visible sender name.'],
-  ['REPLY_TO','sales@domainzax.com','Must be a working mailbox that you control; update if needed.'],
-  ['PUBLIC_CONTACT_EMAIL','sales@domainzax.com','Contact address shown in message footer.'],
+  ['REPLY_TO','Domainzax@gmail.com','Must be a working mailbox that you control; update if needed.'],
+  ['PUBLIC_CONTACT_EMAIL','Domainzax@gmail.com','Contact address shown in message footer.'],
   ['TIMEZONE','Europe/Paris','Timezone used for scheduling and date calculations.'],
   ['DAILY_RUN_HOUR','10','Preferred local hour for the daily trigger.'],
   ['CAMPAIGN_SIGNATURE','Zax\\nDomainZax','Signature appended to emails.']
@@ -144,7 +144,7 @@ function buildEmail_(p, d) {
   const domain = String(d.domain || '').trim();
   const evidence = String(p.evidence || '').trim();
   const source = String(p.source_url || '').trim();
-  const replyTo = config_('PUBLIC_CONTACT_EMAIL','sales@domainzax.com');
+  const replyTo = config_('PUBLIC_CONTACT_EMAIL','Domainzax@gmail.com');
   const sig = config_('CAMPAIGN_SIGNATURE','Zax\nDomainZax').replace(/\\n/g,'\n');
   return 'Hi ' + first + ',\n\n' +
     'I came across ' + company + ' and noticed: ' + evidence + '\n\n' +
@@ -202,7 +202,7 @@ function processFirstContacts_() {
     const body = String(r.body || '');
     if (!body || body.indexOf('Context: https://') < 0 || body.indexOf('unsubscribe') < 0) { updateOutreach_(i+2,7,'BLOCKED_MESSAGE_CHECK','Required source or opt-out wording missing.'); continue; }
     try {
-      const opts = {name:config_('SENDER_NAME','Zax | DomainZax'), replyTo:config_('REPLY_TO','sales@domainzax.com')};
+      const opts = {name:config_('SENDER_NAME','Zax | DomainZax'), replyTo:config_('REPLY_TO','Domainzax@gmail.com')};
       const targetEmail = testMode ? testRecipient : String(r.email);
       const targetSubject = testMode ? '[DOMAINZAX TEST] ' + String(r.subject) : String(r.subject);
       const targetBody = testMode
@@ -299,8 +299,8 @@ function sendFollowup_(r, n) {
   const subject = (String(r.subject).toLowerCase().startsWith('re:') ? r.subject : 'Re: '+r.subject);
   const body = n===1
     ? 'Hi,\n\nJust following up once on my note about '+r.domain+'. If it is not relevant, no action is needed and I will not keep chasing.\n\nZax\nDomainZax\n\nReply “unsubscribe” to stop further contact.'
-    : 'Hi,\n\nI’ll close the loop here so I do not clutter your inbox. If '+r.domain+' becomes relevant later, you can reach us at '+config_('PUBLIC_CONTACT_EMAIL','sales@domainzax.com')+'.\n\nZax\nDomainZax\n\nReply “unsubscribe” to stop further contact.';
-  GmailApp.sendEmail(String(r.email),subject,body,{name:config_('SENDER_NAME','Zax | DomainZax'),replyTo:config_('REPLY_TO','sales@domainzax.com')});
+    : 'Hi,\n\nI’ll close the loop here so I do not clutter your inbox. If '+r.domain+' becomes relevant later, you can reach us at '+config_('PUBLIC_CONTACT_EMAIL','Domainzax@gmail.com')+'.\n\nZax\nDomainZax\n\nReply “unsubscribe” to stop further contact.';
+  GmailApp.sendEmail(String(r.email),subject,body,{name:config_('SENDER_NAME','Zax | DomainZax'),replyTo:config_('REPLY_TO','Domainzax@gmail.com')});
   log_('FOLLOWUP'+n,'SENT',r.email+' | '+r.domain);
   return true;
 }
